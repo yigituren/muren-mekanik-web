@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1200" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B192C"/>
+      <stop offset="100%" stop-color="#13334C"/>
+    </linearGradient>
+    <pattern id="grid4" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(56,189,248,0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="720" fill="url(#bg4)"/>
+  <rect width="1200" height="720" fill="url(#grid4)"/>
+  <!-- Heat Pump Outdoor Unit -->
+  <rect x="160" y="210" width="380" height="380" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
+  <rect x="195" y="250" width="220" height="220" rx="110" fill="#0F172A" stroke="#475569" stroke-width="4"/>
+  <circle cx="305" cy="360" r="88" stroke="#38BDF8" stroke-width="3" fill="none" stroke-dasharray="16 10"/>
+  <circle cx="305" cy="360" r="26" fill="#334155"/>
+  <rect x="440" y="255" width="70" height="110" rx="8" fill="#0F172A"/>
+  <text x="454" y="305" fill="#22C55E" font-family="Arial, sans-serif" font-size="22" font-weight="700">A+++</text>
+  <text x="452" y="335" fill="#38BDF8" font-family="Arial, sans-serif" font-size="14" font-weight="700">INVERTER</text>
+  <!-- Indoor Hydrobox & Buffer Tank -->
+  <rect x="640" y="190" width="180" height="400" rx="22" fill="#E2E8F0" stroke="#94A3B8" stroke-width="3"/>
+  <rect x="672" y="235" width="116" height="64" rx="8" fill="#0F172A"/>
+  <text x="692" y="275" fill="#F59E0B" font-family="Arial, sans-serif" font-size="22" font-weight="700">45.0°C</text>
+  <!-- Underfloor Heating Manifold -->
+  <rect x="875" y="280" width="200" height="210" rx="12" fill="#1E293B" stroke="#F59E0B" stroke-width="2.5"/>
+  <rect x="895" y="310" width="160" height="22" rx="6" fill="#EF4444"/>
+  <rect x="895" y="430" width="160" height="22" rx="6" fill="#38BDF8"/>
+  <g stroke="#CBD5E1" stroke-width="6" stroke-linecap="round">
+    <line x1="920" y1="332" x2="920" y2="430"/>
+    <line x1="955" y1="332" x2="955" y2="430"/>
+    <line x1="990" y1="332" x2="990" y2="430"/>
+    <line x1="1025" y1="332" x2="1025" y2="430"/>
+  </g>
+  <!-- Connecting Pipes -->
+  <path d="M540 320 H640" stroke="#EF4444" stroke-width="12"/>
+  <path d="M540 370 H640" stroke="#38BDF8" stroke-width="12"/>
+  <text x="160" y="110" fill="#F59E0B" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3">MÜREN MEKANİK // ISI POMPASI &amp; YERDEN ISITMA</text>
+</svg>

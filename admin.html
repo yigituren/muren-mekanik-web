@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MÜREN MEKANİK | Yönetici Profili &amp; İçerik Paneli</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- Giriş Ekranı -->
+  <div id="login-view" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="assets/muren-logo.jpg" alt="MÜREN MEKANİK Logo" class="admin-logo-img" />
+        <div>
+          <h1>MÜREN MEKANİK</h1>
+          <span>Yönetici Profili &amp; Site Yönetim Paneli</span>
+        </div>
+      </div>
+
+      <form id="login-form" class="admin-form">
+        <div class="form-group">
+          <label for="login-user">Kullanıcı Adı</label>
+          <input type="text" id="login-user" required autocomplete="username" placeholder="admin" />
+        </div>
+        <div class="form-group">
+          <label for="login-pass">Şifre</label>
+          <input type="password" id="login-pass" required autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <div id="login-error" class="alert-error" hidden>Kullanıcı adı veya şifre hatalı.</div>
+        <button type="submit" class="btn btn-primary btn-block">Panele Giriş Yap</button>
+      </form>
+
+      <div class="login-hint">
+        <strong>İlk Giriş Bilgileri:</strong> Kullanıcı adı: <code>admin</code> • Şifre: <code>muren2026</code><br />
+        Giriş yaptıktan sonra <em>Yönetici Profili</em> sekmesinden şifrenizi değiştirebilirsiniz.
+      </div>
+      <div class="login-back">
+        <a href="index.html">← Ana Web Sitesine Dön</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yönetim Paneli -->
+  <div id="dashboard-view" class="admin-layout" hidden>
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/muren-logo.jpg" alt="MÜREN MEKANİK Logo" class="admin-logo-img admin-logo-sm" />
+        <div>
+          <strong>MÜREN MEKANİK</strong>
+          <small>Yönetim Paneli</small>
+        </div>
+      </div>
+
+      <div class="admin-profile-chip">
+        <div class="avatar-circle" id="sidebar-avatar">M</div>
+        <div>
+          <strong id="sidebar-owner-name">Müren Mekanik Yönetici</strong>
+          <small id="sidebar-owner-role">Kurucu &amp; Yetkili Mühendis</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <button class="nav-item active" data-tab="overview">Genel Bakış</button>
+        <button class="nav-item" data-tab="company">Şirket &amp; Adres Bilgileri</button>
+        <button class="nav-item" data-tab="about">Hakkımızda &amp; Ana Sayfa</button>
+        <button class="nav-item" data-tab="projects">Projeler (Yaptığımız İşler)</button>
+        <button class="nav-item" data-tab="services">Hizmetler</button>
+        <button class="nav-item" data-tab="inquiries">Gelen Talepler <span class="badge-count" id="inq-badge">0</span></button>
+        <button class="nav-item" data-tab="seo">Google SEO Ayarları</button>
+        <button class="nav-item" data-tab="profile">Yönetici Profili &amp; Yedek</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" target="_blank" class="btn btn-outline btn-block">Canlı Siteyi Gör ↗</a>
+        <button id="logout-btn" class="btn btn-danger-outline btn-block">Güvenli Çıkış</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar-admin">
+        <h2 id="panel-title">Genel Bakış</h2>
+        <div id="toast" class="toast" hidden>Değişiklikler kaydedildi!</div>
+      </header>
+
+      <!-- 1. Genel Bakış -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span>Yayındaki Proje Sayısı</span>
+            <strong id="stat-projects">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Aktif Hizmet Disiplini</span>
+            <strong id="stat-services">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Gelen Keşif / Teklif Talebi</span>
+            <strong id="stat-inquiries">0</strong>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3>Hızlı İşlemler</h3>
+          <p class="muted">Buradan yaptığınız tüm değişiklikler anında ana web sitesine (<a href="index.html" target="_blank">index.html</a>) yansır.</p>
+          <div class="quick-actions">
+            <button class="btn btn-primary" data-jump="projects">+ Yeni Proje / İş Ekle</button>
+            <button class="btn btn-secondary" data-jump="company">Adres &amp; Telefon Düzenle</button>
+            <button class="btn btn-secondary" data-jump="about">Hakkımızda Metnini Düzenle</button>
+            <button class="btn btn-secondary" data-jump="inquiries">Gelen Teklifleri İncele</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Şirket & Adres Bilgileri -->
+      <section class="tab-panel" id="tab-company">
+        <form id="form-company" class="panel-card admin-form">
+          <h3>Şirket Kimliği, İletişim &amp; Adres</h3>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Şirket Adı</label>
+              <input type="text" id="c-name" required />
+            </div>
+            <div class="form-group">
+              <label>Alt Ünvan</label>
+              <input type="text" id="c-subtitle" />
+            </div>
+            <div class="form-group">
+              <label>Sabit Telefon</label>
+              <input type="text" id="c-phone" />
+            </div>
+            <div class="form-group">
+              <label>Cep / GSM</label>
+              <input type="text" id="c-gsm" />
+            </div>
+            <div class="form-group">
+              <label>WhatsApp Numarası (Başında 90 ile, boşluksuz)</label>
+              <input type="text" id="c-whatsapp" placeholder="905320000000" />
+            </div>
+            <div class="form-group">
+              <label>E-Posta Adresi</label>
+              <input type="email" id="c-email" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Açık Adres</label>
+            <textarea id="c-address" rows="2"></textarea>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Çalışma Saatleri</label>
+              <input type="text" id="c-hours" />
+            </div>
+            <div class="form-group">
+              <label>Google Harita Sorgusu (İlçe, Şehir)</label>
+              <input type="text" id="c-map" placeholder="Efeler, Aydın" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Hizmet Bölgeleri</label>
+            <input type="text" id="c-areas" />
+          </div>
+          <div class="form-group">
+            <label>Üst Bant Yetki Rozeti Metni</label>
+            <input type="text" id="c-auth" />
+          </div>
+          <button type="submit" class="btn btn-primary">Şirket &amp; Adres Bilgilerini Kaydet</button>
+        </form>
+      </section>
+
+      <!-- 3. Hakkımızda & Ana Sayfa -->
+      <section class="tab-panel" id="tab-about">
+        <form id="form-about" class="panel-card admin-form">
+          <h3>Ana Sayfa Giriş (Hero) &amp; Hakkımızda Metinleri</h3>
+          <div class="form-group">
+            <label>Giriş Üst Rozeti</label>
+            <input type="text" id="h-badge" />
+          </div>
+          <div class="form-group">
+            <label>Ana Manşet Başlığı</label>
+            <input type="text" id="h-title" />
+          </div>
+          <div class="form-group">
+            <label>Ana Manşet Alt Açıklama</label>
+            <textarea id="h-subtitle" rows="3"></textarea>
+          </div>
+          <hr class="divider" />
+          <div class="form-group">
+            <label>Hakkımızda Başlığı</label>
+            <input type="text" id="a-title" />
+          </div>
+          <div class="form-group">
+            <label>Hakkımızda Giriş Paragrafı (Kalın)</label>
+            <textarea id="a-lead" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Hakkımızda Detay Metni</label>
+            <textarea id="a-body" rows="5"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Metinleri Kaydet</button>
+        </form>
+      </section>
+
+      <!-- 4. Projeler (Yaptığımız İşler) -->
+      <section class="tab-panel" id="tab-projects">
+        <div class="panel-card">
+          <h3 id="proj-form-heading">Yeni Proje / Yaptığımız İş Ekle</h3>
+          <form id="form-project" class="admin-form">
+            <input type="hidden" id="p-id" />
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Proje Başlığı *</label>
+                <input type="text" id="p-title" required placeholder="Örn: Aydın Efeler Devlet Okulu Doğalgaz &amp; Yangın Tesisatı" />
+              </div>
+              <div class="form-group">
+                <label>Kategori</label>
+                <select id="p-category">
+                  <option value="Kamu / Devlet">Kamu / Devlet</option>
+                  <option value="Müteahhit / Konut">Müteahhit / Konut</option>
+                  <option value="Doğalgaz & Isı Pompası">Doğalgaz &amp; Isı Pompası</option>
+                  <option value="Yangın & Havalandırma">Yangın &amp; Havalandırma</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Konum / İlçe *</label>
+                <input type="text" id="p-location" required placeholder="Örn: Efeler, Aydın" />
+              </div>
+              <div class="form-group">
+                <label>Yıl</label>
+                <input type="text" id="p-year" value="2026" />
+              </div>
+              <div class="form-group">
+                <label>İşveren / Müşteri Tipi</label>
+                <input type="text" id="p-client" placeholder="Örn: Kamu İhale / Özel Müteahhit / Bireysel" />
+              </div>
+              <div class="form-group">
+                <label>Uygulama Kapsamı</label>
+                <input type="text" id="p-scope" placeholder="Örn: Doğalgaz, Su, Yangın, Elektrik" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Proje Açıklaması *</label>
+              <textarea id="p-desc" rows="3" required placeholder="Yapılan işin teknik detaylarını ve sonucunu yazın..."></textarea>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Fotoğraf Yükle (Bilgisayardan Seç)</label>
+                <input type="file" id="p-file" accept="image/*" />
+              </div>
+              <div class="form-group">
+                <label>veya Görsel Adresi / Hazır Şablon</label>
+                <input type="text" id="p-image" placeholder="assets/hero-mechanical.svg" />
+              </div>
+            </div>
+            <div class="form-actions-inline">
+              <button type="submit" class="btn btn-primary" id="p-submit-btn">Projeyi Kaydet</button>
+              <button type="button" class="btn btn-secondary" id="p-cancel-btn" hidden>İptal Et</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h3>Mevcut Projeler (<span id="proj-list-count">0</span>)</h3>
+          <div id="admin-projects-list" class="admin-list"></div>
+        </div>
+      </section>
+
+      <!-- 5. Hizmetler -->
+      <section class="tab-panel" id="tab-services">
+        <div class="panel-card">
+          <h3>Hizmet Kartlarını Düzenle</h3>
+          <p class="muted">Ana sayfadaki 6 ana mühendislik hizmetinizin başlık ve açıklamalarını güncelleyebilirsiniz.</p>
+          <div id="admin-services-list" class="services-edit-grid"></div>
+        </div>
+      </section>
+
+      <!-- 6. Gelen Talepler -->
+      <section class="tab-panel" id="tab-inquiries">
+        <div class="panel-card">
+          <h3>Web Sitesinden Gelen Keşif &amp; Teklif Talepleri</h3>
+          <div id="admin-inquiries-list" class="admin-list"></div>
+        </div>
+      </section>
+
+      <!-- 7. SEO Ayarları -->
+      <section class="tab-panel" id="tab-seo">
+        <form id="form-seo" class="panel-card admin-form">
+          <h3>Google Arama Motoru (SEO) Ayarları</h3>
+          <p class="muted">Müşterileriniz Google'da "Aydın yetkili doğalgaz", "Aydın mekanik tesisat" aradığında görünecek başlık ve açıklama.</p>
+          <div class="form-group">
+            <label>Google Site Başlığı (Meta Title)</label>
+            <input type="text" id="s-title" />
+          </div>
+          <div class="form-group">
+            <label>Google Açıklaması (Meta Description)</label>
+            <textarea id="s-desc" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Anahtar Kelimeler (Virgülle Ayırın)</label>
+            <textarea id="s-keywords" rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">SEO Ayarlarını Kaydet</button>
+        </form>
+      </section>
+
+      <!-- 8. Yönetici Profili & Yedekleme -->
+      <section class="tab-panel" id="tab-profile">
+        <div class="form-grid-2">
+          <form id="form-profile" class="panel-card admin-form">
+            <h3>Yönetici Profili &amp; Şifre</h3>
+            <div class="form-group">
+              <label>Ad Soyad</label>
+              <input type="text" id="prof-fullname" required />
+            </div>
+            <div class="form-group">
+              <label>Ünvan</label>
+              <input type="text" id="prof-role" />
+            </div>
+            <div class="form-group">
+              <label>Kullanıcı Adı</label>
+              <input type="text" id="prof-username" required />
+            </div>
+            <div class="form-group">
+              <label>Yeni Şifre</label>
+              <input type="password" id="prof-password" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Profili Güncelle</button>
+          </form>
+
+          <div class="panel-card">
+            <h3>Veri Yedekleme &amp; Sıfırlama</h3>
+            <p class="muted">Tüm site içeriklerinizi ve projelerinizi JSON dosyası olarak bilgisayarınıza indirebilir veya geri yükleyebilirsiniz.</p>
+            <div class="backup-actions">
+              <button type="button" id="export-json-btn" class="btn btn-secondary btn-block">Verileri Dışa Aktar (JSON İndir)</button>
+              <label class="btn btn-outline btn-block file-label">
+                JSON Yedeğinden Geri Yükle
+                <input type="file" id="import-json-input" accept=".json" hidden />
+              </label>
+              <button type="button" id="reset-defaults-btn" class="btn btn-danger-outline btn-block">Varsayılan İçeriğe Sıfırla</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
